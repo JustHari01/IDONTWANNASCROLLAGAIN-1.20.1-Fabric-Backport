@@ -1,0 +1,16 @@
+plugins { id 'fabric-loom' version '1.13.6' }
+group='io.github.thevoidblock'
+version='1.0.0+fabric.1.20.1.unofficial.1'
+repositories {
+    maven {url='https://maven.shedaniel.me'}
+    maven {url='https://maven.terraformersmc.com/releases'}
+    mavenCentral()
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+}
+tasks.withType(JavaCompile).configureEach { options.release=17 }
+jar { from 'LICENSE.txt','NOTICE' }
+processResources { filesMatching('fabric.mod.json'){expand(version:project.version)} }
